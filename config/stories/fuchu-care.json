@@ -7,5 +7,14 @@
     { "metricId": "ltc_first_insured_persons", "seriesKey": "insured", "shortLabel": "加入者", "color": "var(--series-1)", "periodKind": "fiscal_year_end" },
     { "metricId": "care_certified_persons", "seriesKey": "certified", "shortLabel": "認定者", "color": "var(--series-2)", "periodKind": "fiscal_year_end" },
     { "metricId": "ltc_benefit_total_yen", "seriesKey": "benefits", "shortLabel": "給付総額", "color": "var(--series-3)", "periodKind": "fiscal_year" }
-  ]
+  ],
+  "sourceNote": "府中市統計書オープンデータを Shift_JIS の CSV として読み取り、最新5年度を抽出しています。原典のゼロ埋め行は実績ではないため除外しています。サービス数は厚生労働省の公表データから集計し、介護職員の給与は東京都の参考値です。",
+  "copy": {
+    "certifiedBody": "要支援・要介護の認定者総数です。第2号被保険者も含むため、第1号被保険者数との比率はここでは示しません。",
+    "benefitsOutpacedTitle": "給付費は、認定者数より大きく伸びた",
+    "benefitsOutpacedBody": "介護保険給付費の年度総額です。同じ期間で比べると、認定者数より増加率が大きくなっています。",
+    "gapFollowUp": "続いて、東京都全体の介護職員の給与の変化を参考に見ます。",
+    "referenceActTitle": "東京都では、介護職員の給与が増えた",
+    "recapLead": "本編で見た指標を、府中市の値と東京都の参考値に分けて振り返ります。"
+  }
 }

@@ -12,5 +12,6 @@
     { "id": "opening", "metrics": ["nursery_capacity", "nursery_enrolled"], "periodKind": "as_of" },
     { "id": "staff", "metrics": ["nursery_staff"], "periodKind": "as_of" },
     { "id": "consultation", "metrics": ["childcare_consultations"], "periodKind": "annual_cumulative" }
-  ]
+  ],
+  "sourceNote": "立川市オープンデータ「統計年報・社会福祉」を Shift_JIS の CSV として読み取り、2019年から2023年まで（子育て相談は2019年度から2023年度まで）の値を使っています。"
 }

@@ -3,6 +3,8 @@ import type { DataGap, DataGapKind } from "../types/dashboard";
 export type DataGapCopyOptions = {
   place: string;
   label: string;
+  /** reason と note の間に入れる文字。 */
+  noteSeparator?: string;
 };
 
 export type DataGapCopy = {
@@ -59,7 +61,7 @@ export function resolveDataGapCopy(gap: DataGap, options: DataGapCopyOptions): D
   const title = fillTemplate(gap.title ?? defaults.title, options);
   const bodyBase = fillTemplate(gap.reason ?? defaults.body, options);
   const note = gap.note ? fillTemplate(gap.note, options) : null;
-  const body = note ? `${bodyBase} ${note}` : bodyBase;
+  const body = note ? `${bodyBase}${options.noteSeparator ?? " "}${note}` : bodyBase;
   return { title, body };
 }
 

@@ -100,7 +100,7 @@
   "provenance": {
     "capacity": {
       "title": "立川市統計年報・保育園別定員等の推移",
-      "definition": "全園行の定員総数。幼保連携型認定こども園（保育認定）を含む。",
+      "definition": "原表で「全園」と記載された行の定員総数。幼保連携型認定こども園（保育認定）を含む。",
       "unit": "人",
       "sourceUrl": "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/007/020/6-2-3hoikuenbetsuteiin_hoikunojisshijidosutoshokuinsu8.csv",
       "retrievedAt": "2026-09-27",
@@ -109,7 +109,7 @@
     },
     "enrolled": {
       "title": "立川市統計年報・保育園別定員等の推移",
-      "definition": "全園行の保育の実施児童数の総数。市内受託児童を含む。",
+      "definition": "原表で「全園」と記載された行の、保育の実施児童数の総数。市内受託児童を含む。",
       "unit": "人",
       "sourceUrl": "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/007/020/6-2-3hoikuenbetsuteiin_hoikunojisshijidosutoshokuinsu8.csv",
       "retrievedAt": "2026-09-27",
@@ -118,7 +118,7 @@
     },
     "staff": {
       "title": "立川市統計年報・保育園別定員等の推移",
-      "definition": "全園行の職員数。常勤換算ではない。",
+      "definition": "原表で「全園」と記載された行の職員数。常勤換算ではない。",
       "unit": "人",
       "sourceUrl": "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/007/020/6-2-3hoikuenbetsuteiin_hoikunojisshijidosutoshokuinsu8.csv",
       "retrievedAt": "2026-09-27",
@@ -139,8 +139,8 @@
     {
       "id": "childcare_waitlist",
       "kind": "not_published",
-      "title": "待機児童の変化は、この原表からは分かりません。",
-      "reason": "この原表には待機児童の年次系列がありません。",
+      "title": "待機児童の変化は、今回使った保育園の原表からは分かりません。",
+      "reason": "この原表には、待機児童数の年ごとの値が載っていません。",
       "note": "定員と実施児童数の差は、待機児童数として扱いません。"
     },
     {
@@ -148,7 +148,7 @@
       "kind": "not_measurable",
       "metricId": "childcare_support_reach_rate",
       "reason": "公表されているのは相談の延べ件数で、支援を必要とする家庭の総数は含まれていません。",
-      "note": "保育の実施児童数や定員を分母にして、支援が届いた割合を作ることはしていません。",
+      "note": "保育の実施児童数や定員を分母にした、支援が届いた割合は算出していません。",
       "sourceUrl": "https://www.city.tachikawa.lg.jp/_res/projects/default_project/_page_/001/007/020/6-2-5kodomokateishiensenta-riyojokyo8.csv"
     }
   ]

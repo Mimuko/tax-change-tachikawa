@@ -1,3 +1,4 @@
+import { formatUnit } from "../lib/format-unit";
 import type { StoryContext } from "../lib/story-registry";
 import SiteFooter from "../components/site-footer";
 import SiteTopbar from "../components/site-topbar";
@@ -29,7 +30,7 @@ export default function SourcePage({ context }: { context: StoryContext }) {
               <article key={key}>
                 <h2>{source.title}</h2>
                 <p>{source.definition}</p>
-                <p>単位: {source.unit}</p>
+                <p>単位: {formatUnit(source.unit)}</p>
                 {"sourceUrl" in source && typeof source.sourceUrl === "string" ? <p><a href={source.sourceUrl} target="_blank" rel="noopener noreferrer">この指標の原典を開く ↗</a></p> : null}
                 {"retrievedAt" in source && typeof source.retrievedAt === "string" ? <p>取得日: {source.retrievedAt}</p> : null}
                 {source.note ? <p>{source.note}</p> : null}

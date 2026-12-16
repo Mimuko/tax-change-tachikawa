@@ -12,6 +12,8 @@ type DataGapInterludeProps = {
   subject: string;
   reason: string;
   followUp?: string;
+  /** 既定の見出しでは伝わりにくいときだけ上書きする。 */
+  title?: string;
   children?: ReactNode;
 };
 
@@ -33,13 +35,14 @@ export function DataGapInterlude({
   subject,
   reason,
   followUp,
+  title,
   children,
 }: DataGapInterludeProps) {
   return (
     <StoryInterlude
       variant="gap"
       eyebrow="データのすきま"
-      title={`${placeLabel}だけでは、${subject}を確認できるデータはありません。`}
+      title={title ?? `${placeLabel}だけでは、${subject}を確認できるデータはありません。`}
     >
       <p>
         {reason}

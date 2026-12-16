@@ -21,7 +21,7 @@ test("子育て PoC は同じ5年を比較し原本を照合できる", () => {
   assert.equal(data.series.consultations.at(-1).value, 17302);
   const waitlist = data.gaps.find(({ id }) => id === "childcare_waitlist");
   assert.equal(waitlist?.kind, "not_published");
-  assert.equal(waitlist?.title, "待機児童の変化は、この原表からは分かりません。");
+  assert.equal(waitlist?.title, "待機児童の変化は、今回使った保育園の原表からは分かりません。");
   assert.match(waitlist.reason, /この原表/);
   assert.match(waitlist.note, /待機児童数として扱いません/);
   assert.equal(data.gaps.find(({ id }) => id === "childcare_support_reach_rate")?.kind, "not_measurable");
