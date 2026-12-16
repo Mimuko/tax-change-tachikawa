@@ -73,14 +73,14 @@ const output = {
   place: { municipalityCode: "132021", municipalityLabel: "立川市", prefectureLabel: "東京都" },
   series,
   provenance: {
-    capacity: provenance("nursery", "立川市統計年報・保育園別定員等の推移", "全園行の定員総数。幼保連携型認定こども園（保育認定）を含む。", "人", "各年の公表値。原表は基準日を明記していないため、年度末値とは扱わない。"),
-    enrolled: provenance("nursery", "立川市統計年報・保育園別定員等の推移", "全園行の保育の実施児童数の総数。市内受託児童を含む。", "人", "定員との差は待機児童数ではない。"),
-    staff: provenance("nursery", "立川市統計年報・保育園別定員等の推移", "全園行の職員数。常勤換算ではない。", "人", "保育の質や人員充足を示す指標ではない。"),
+    capacity: provenance("nursery", "立川市統計年報・保育園別定員等の推移", "原表で「全園」と記載された行の定員総数。幼保連携型認定こども園（保育認定）を含む。", "人", "各年の公表値。原表は基準日を明記していないため、年度末値とは扱わない。"),
+    enrolled: provenance("nursery", "立川市統計年報・保育園別定員等の推移", "原表で「全園」と記載された行の、保育の実施児童数の総数。市内受託児童を含む。", "人", "定員との差は待機児童数ではない。"),
+    staff: provenance("nursery", "立川市統計年報・保育園別定員等の推移", "原表で「全園」と記載された行の職員数。常勤換算ではない。", "人", "保育の質や人員充足を示す指標ではない。"),
     consultations: provenance("consultation", "立川市統計年報・子ども家庭支援センター利用状況", "子育て相談事業の年度内相談件数。延べ件数であり、相談した世帯数ではない。", "件", "各年度末現在。保育園の年次値とは期間種別が異なる。"),
   },
   gaps: [
-    { id: "childcare_waitlist", kind: "not_published", title: "待機児童の変化は、この原表からは分かりません。", reason: "この原表には待機児童の年次系列がありません。", note: "定員と実施児童数の差は、待機児童数として扱いません。" },
-    { id: "childcare_support_reach_rate", kind: "not_measurable", metricId: "childcare_support_reach_rate", reason: "公表されているのは相談の延べ件数で、支援を必要とする家庭の総数は含まれていません。", note: "保育の実施児童数や定員を分母にして、支援が届いた割合を作ることはしていません。", sourceUrl: urlBase + files.consultation.remote },
+    { id: "childcare_waitlist", kind: "not_published", title: "待機児童の変化は、今回使った保育園の原表からは分かりません。", reason: "この原表には、待機児童数の年ごとの値が載っていません。", note: "定員と実施児童数の差は、待機児童数として扱いません。" },
+    { id: "childcare_support_reach_rate", kind: "not_measurable", metricId: "childcare_support_reach_rate", reason: "公表されているのは相談の延べ件数で、支援を必要とする家庭の総数は含まれていません。", note: "保育の実施児童数や定員を分母にした、支援が届いた割合は算出していません。", sourceUrl: urlBase + files.consultation.remote },
   ],
 };
 const target = "data/processed/tachikawa/childcare";

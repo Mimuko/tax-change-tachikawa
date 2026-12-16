@@ -7,7 +7,15 @@ export type RecapGroup = {
   items: string[];
 };
 
-export default function StoryRecap({ groups, shareUrl }: { groups: RecapGroup[]; shareUrl: string }) {
+export default function StoryRecap({
+  groups,
+  shareUrl,
+  lead = "本編で見た指標を、地域のまとまりごとに振り返ります。",
+}: {
+  groups: RecapGroup[];
+  shareUrl: string;
+  lead?: string;
+}) {
   return (
     <section className="story-recap" id="recap">
       <div className="story-recap-inner">
@@ -16,7 +24,7 @@ export default function StoryRecap({ groups, shareUrl }: { groups: RecapGroup[];
           見た変化を、
           <em>もう一度</em>
         </h2>
-        <p>本編で見た指標を、地域のまとまりごとに振り返ります。</p>
+        <p>{lead}</p>
         <div className="story-recap-grid">
           {groups.map((group) => (
             <article key={`${group.scope}-${group.title}`} className="story-recap-group">

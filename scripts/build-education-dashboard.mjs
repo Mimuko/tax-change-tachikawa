@@ -171,7 +171,7 @@ const dashboard = {
     },
     elemSpecialSupportClasses: {
       title: "市立小学校特別支援学級数",
-      definition: "市立小学校の特別支援学級数。各年5月1日現在。通常学級と分離。",
+      definition: "市立小学校の特別支援学級数。各年5月1日現在。通常学級とは別に数えています。",
       unit: "classes",
       periodKind: "as_of",
       asOfRule: "各年5月1日現在",
@@ -198,7 +198,7 @@ const dashboard = {
     },
     junStaff: {
       title: "市立中学校教職員数",
-      definition: "教員・養護教諭等を含む教職員数。各年5月1日現在。小学校と合算しない。",
+      definition: "教員・養護教諭等を含む教職員数。各年5月1日現在。小学校とは合算していません。",
       unit: "persons",
       periodKind: "as_of",
       asOfRule: "各年5月1日現在",
@@ -208,7 +208,7 @@ const dashboard = {
     educationConsultationCases: {
       title: "教育相談件数",
       definition:
-        "年度内の教育相談件数（男女合算）。時点値系列と混在禁止。2014年度以降ファイルを使用。",
+        "年度内の教育相談件数（男女合算）です。5月1日時点の数とは期間の種類が異なります。2014年度以降のデータを使っています。",
       unit: "cases",
       periodKind: "annual_cumulative",
       asOfRule: "各年度内の相談件数",

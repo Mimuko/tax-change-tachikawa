@@ -25,7 +25,7 @@ export default function SiteFooter({ data, context }: { data: FooterData; contex
             href={data.sourcePage}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="原典を開く（外部サイト）"
+            aria-label={`${context.municipality.municipalityLabel}の公開データを開く（外部サイト）`}
           >
             {context.municipality.municipalityLabel}の公開データ
           </a>

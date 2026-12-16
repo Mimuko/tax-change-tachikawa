@@ -4,12 +4,19 @@ const changeDirection = (delta: number) => {
   return delta >= 0 ? "増えた" : "減った";
 };
 
+type CareStepCopyOverrides = {
+  certifiedBody?: string;
+  benefitsOutpacedTitle?: string;
+  benefitsOutpacedBody?: string;
+};
+
 type CareOpeningStep = { metricId: string; periodKind?: string };
 
 export function buildCareStepCopy(
   series: { id: string; points: {year: number; value: number}[] }[],
   municipalityLabel: string,
   opening: CareOpeningStep[] = [],
+  overrides: CareStepCopyOverrides = {},
 ) {
   const points = (id: string) => {
     const metric = series.find((entry) => entry.id === id);
@@ -36,7 +43,7 @@ export function buildCareStepCopy(
 
   const benefitsTitle =
     benefitsDelta > certifiedDelta && benefitsDelta >= 2
-      ? "給付費は、認定者より大きく伸びた"
+      ? (overrides.benefitsOutpacedTitle ?? "給付費は、認定者より大きく伸びた")
       : changeDirection(benefitsDelta) === "ほぼ横ばい"
         ? "給付費は、ほぼ横ばい"
         : benefitsDelta >= 0
@@ -55,14 +62,16 @@ export function buildCareStepCopy(
       body:
         opening.find((step) => step.metricId === "care_certified_persons")?.periodKind === "september_end"
           ? "各年9月末現在の要支援・要介護認定者総数です。第1号被保険者数（各年度末）とは基準日が異なるため、ここでは比率は示しません。"
-          : "要支援・要介護の認定者総数です。第2号被保険者も含むため、加入者数との比率はここでは示しません。",
+          : (overrides.certifiedBody ??
+            "要支援・要介護の認定者総数です。第2号被保険者も含むため、加入者数との比率はここでは示しません。"),
     },
     {
       eyebrow: `03 — ${municipalityLabel}・介護保険給付総額`,
       title: benefitsTitle,
       body:
         benefitsDelta > certifiedDelta && benefitsDelta >= 2
-          ? "介護保険給付費の総額です。認定者数の伸びよりも大きく、同じ期間に増えています。"
+          ? (overrides.benefitsOutpacedBody ??
+            "介護保険給付費の総額です。認定者数の伸びよりも大きく、同じ期間に増えています。")
           : "介護保険給付費の総額です。同じ期間の推移を、他の指標と並べて見ています。",
     },
   ];

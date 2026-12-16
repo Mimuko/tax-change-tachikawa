@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { resolveDataGapCopy } from "../lib/data-gap-copy";
+import { formatUnit } from "../lib/format-unit";
 import type { SupportConnectionDetailItem } from "../lib/support-connection-detail";
 import type { SupportConnectionIndicator } from "../types/support-connection";
 
@@ -47,11 +48,14 @@ export type DetailItem =
       id: string;
       title: string;
       kind: "source";
+      /** ページごとの原典・期間・加工方法。config/stories の sourceNote を渡す。 */
+      note: string;
       sourcePage: string;
+      dataHref: string;
     };
 
 const formatValue = (value: number, unit: string) => {
-  if (unit === "人") return `${value.toLocaleString("ja-JP")}人`;
+  if (unit === "人" || unit === "学級" || unit === "件") return `${value.toLocaleString("ja-JP")}${unit}`;
   if (unit === "単位" || unit === "establishments") return `${value.toLocaleString("ja-JP")}単位`;
   if (unit === "fte" || unit === "常勤換算") return `${value.toLocaleString("ja-JP")}（常勤換算）`;
   if (unit === "円" || unit.includes("円")) {
@@ -202,7 +206,7 @@ function MetricBlock({ metric }: { metric: MetricSeries }) {
         </tbody>
       </table>
       <p><strong>定義:</strong> {metric.provenance.definition}</p>
-      <p><strong>単位:</strong> {metric.provenance.unit}</p>
+      <p><strong>単位:</strong> {formatUnit(metric.provenance.unit)}</p>
       <p><strong>出典名:</strong> {metric.provenance.title}</p>
     </div>
   );
@@ -263,13 +267,13 @@ function DetailBody({ item }: { item: DetailItem }) {
   if (item.kind === "source") {
     return (
       <div className="detail-body">
-        <p>立川市オープンデータ「統計年報・社会福祉」を Shift_JIS の CSV として読み取り、最新5年度を抽出しています。欠損記号「-」は0ではなく欠損として扱います。</p>
+        <p>{item.note}</p>
         <p>
           <a href={item.sourcePage} target="_blank" rel="noopener noreferrer" aria-label="原典の掲載ページを開く（外部サイト）">
             原典の掲載ページを開く ↗
           </a>
         </p>
-        <p><Link href="/data/">定義・加工方法・照合情報を見る →</Link></p>
+        <p><Link href={item.dataHref}>定義・加工方法・照合情報を見る →</Link></p>
       </div>
     );
   }
@@ -305,7 +309,7 @@ export default function DetailAccordion({ items }: { items: DetailItem[] }) {
         <h2 id={`${baseId}-heading`}>
           気になったところから、<br className="mobile-only-break" />詳しく見る
         </h2>
-        <p>気になったテーマから、具体値・定義・出典を確認できます。</p>
+        <p>気になった項目から、具体的な数値・定義・出典を確認できます。</p>
         <div className="detail-list">
           {items.map((item, index) => {
             const isOpen = openId === item.id;

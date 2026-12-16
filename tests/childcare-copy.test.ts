@@ -21,9 +21,9 @@ test("保育の注意書きはgapの順序と欠落に依存しない", () => {
   for (const gaps of [[], data.gaps.slice(0, 1), data.gaps.slice(1)]) {
     assert.deepEqual(copies(gaps), expected);
   }
-  assert.match(formatDataGapPublicText(expected.waitlist), /分かりません。 この原表/);
+  assert.match(formatDataGapPublicText(expected.waitlist), /分かりません。 この原表には、/);
   assert.match(expected.waitlist.body, /差は、待機児童数として扱いません/);
-  assert.match(expected.reach.body, /分母にして/);
+  assert.match(expected.reach.body, /分母にした/);
 });
 
 test("保育の注意書きは生成元のタイトル・理由・注記を尊重する", () => {

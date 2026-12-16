@@ -31,6 +31,17 @@ type StoryOpening = {
   periodKind?: string;
 };
 
+/** そのページだけに使う文。指定がなければ共通の文を使う。 */
+export type StoryCopy = {
+  certifiedBody?: string;
+  /** 給付費の増加率が認定者数を上回るときだけ使う。 */
+  benefitsOutpacedTitle?: string;
+  benefitsOutpacedBody?: string;
+  gapFollowUp?: string;
+  referenceActTitle?: string;
+  recapLead?: string;
+};
+
 type StoryDefinition = {
   id: string;
   municipality: string;
@@ -39,6 +50,9 @@ type StoryDefinition = {
   opening: StoryOpening[];
   status?: string;
   note?: string;
+  /** 詳細の「データの出典」に出す、原典・期間・加工方法の説明。 */
+  sourceNote: string;
+  copy?: StoryCopy;
   acts?: unknown[];
 };
 

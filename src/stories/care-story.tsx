@@ -73,6 +73,7 @@ function buildSupportRecapItems(input: {
 
 export default function CareStory({ data, context }: { data: DashboardData; context: StoryContext }) {
   const { place } = data;
+  const storyCopy = context.story.copy;
   const prefectureReference = data.reference.prefecture ?? [];
   const premiumStandard = data.premiumStandard;
   const availability = resolveSupportAvailability({
@@ -227,7 +228,9 @@ export default function CareStory({ data, context }: { data: DashboardData; cont
       id: "source",
       title: "データの出典",
       kind: "source",
+      note: context.story.sourceNote,
       sourcePage: data.sourcePage,
+      dataHref: context.dataHref,
     },
   ];
 
@@ -325,7 +328,7 @@ export default function CareStory({ data, context }: { data: DashboardData; cont
 
         <StoryExperience
           series={act1Series}
-          copy={buildCareStepCopy(act1Series, place.municipalityLabel, context.story.opening)}
+          copy={buildCareStepCopy(act1Series, place.municipalityLabel, context.story.opening, storyCopy)}
           label={`${place.municipalityLabel}の${context.topic.label}に関する変化`}
           events={openingEvents}
         />
@@ -369,8 +372,8 @@ export default function CareStory({ data, context }: { data: DashboardData; cont
               />
               {serviceUnitCount.length >= 2 ? (
                 <p className="act-note">
-                  {serviceUnitCount[0].year}年 {serviceUnitCount[0].value.toLocaleString("ja-JP")} →{" "}
-                  {serviceUnitCount.at(-1)!.year}年 {serviceUnitCount.at(-1)!.value.toLocaleString("ja-JP")}（
+                  {serviceUnitCount[0].year}年 {serviceUnitCount[0].value.toLocaleString("ja-JP")}単位 →{" "}
+                  {serviceUnitCount.at(-1)!.year}年 {serviceUnitCount.at(-1)!.value.toLocaleString("ja-JP")}単位（
                   {serviceUnitDelta! >= 0 ? "↑" : "↓"}
                   {Math.abs(serviceUnitDelta!).toFixed(1)}%）
                 </p>
@@ -389,6 +392,10 @@ export default function CareStory({ data, context }: { data: DashboardData; cont
           localWorkforce={data.series.careWorkerWorkforce}
           prefectureReference={prefectureReference}
           seriesColors={seriesColors}
+          copy={{
+            gapFollowUp: storyCopy?.gapFollowUp,
+            referenceActTitle: storyCopy?.referenceActTitle,
+          }}
         />
 
         {data.supportConnection &&
@@ -427,7 +434,7 @@ export default function CareStory({ data, context }: { data: DashboardData; cont
         </StoryAct>
 
 
-        <StoryRecap groups={recapGroups} shareUrl={shareUrl} />
+        <StoryRecap groups={recapGroups} shareUrl={shareUrl} lead={storyCopy?.recapLead} />
 
         <DetailAccordion items={detailItems} />
       </main>
