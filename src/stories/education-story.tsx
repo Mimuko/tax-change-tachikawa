@@ -30,12 +30,19 @@ function formatMetricRecap(metric: { label: string; unit: string; points: DataPo
   return `${metric.label} ${first.value.toLocaleString("ja-JP")} → ${last.value.toLocaleString("ja-JP")}${metric.unit}（${first.year}→${last.year} ${delta >= 0 ? "↑" : "↓"}${Math.abs(delta).toFixed(1)}%）${suffix}`;
 }
 
-function seriesNote(points: DataPoint[] | undefined, label: string) {
+function seriesNote(
+  points: DataPoint[] | undefined,
+  label: string,
+  { prefix = "", yearUnit = "年" }: { prefix?: string; yearUnit?: "年" | "年度" } = {},
+) {
   if (!points || points.length < 2) return null;
   const delta = changePct(points);
   return (
     <p className="act-note">
-      {points[0].year}年 {points[0].value.toLocaleString("ja-JP")} → {points.at(-1)!.year}年{" "}
+      {prefix}
+      {points[0].year}
+      {yearUnit} {points[0].value.toLocaleString("ja-JP")} → {points.at(-1)!.year}
+      {yearUnit}{" "}
       {points.at(-1)!.value.toLocaleString("ja-JP")}
       {label}（{delta >= 0 ? "↑" : "↓"}
       {Math.abs(delta).toFixed(1)}%）
@@ -155,7 +162,7 @@ export default function EducationStory({
       kind: "unavailable",
       note:
         (costCopy && formatDataGapPublicText(costCopy)) ??
-        "立川市の教育費データはありますが、複数年を同じ条件で比較できるか確認中のため、今���は推移には掲載していません。公表値は会計年度の実績です。児童生徒数から独自に1人あたりの金額を計算することはしていません。",
+        "立川市の教育費データはありますが、複数年を同じ条件で比較できるか確認中のため、今回は推移には掲載していません。公表値は会計年度の実績です。児童生徒数から独自に1人あたりの金額を計算することはしていません。",
     },
     {
       id: "refusal",
@@ -170,7 +177,9 @@ export default function EducationStory({
       id: "source",
       title: "データの出典",
       kind: "source",
+      note: context.story.sourceNote,
       sourcePage: data.sourcePage,
+      dataHref: context.dataHref,
     },
   ];
 
@@ -284,7 +293,10 @@ export default function EducationStory({
             </h1>
             <p>
               {place.municipalityLabel}
-              の市立小中学校に関する公開データが、数年でどう変わったかをたどります。時点値と年間累計は分けて示します。
+              の市立小中学校に関する公開データが、どう変わったかをたどります。学校の人数や学級数は{data.series.elemStudents[0]!.year}年から
+              {data.series.elemStudents.at(-1)!.year}年までの各年5月1日時点、教育相談の件数は
+              {data.series.educationConsultationCases[0]!.year}年度から
+              {data.series.educationConsultationCases.at(-1)!.year}年度までの年度ごとの値です。
             </p>
           </div>
           <div className="hero-bottom">
@@ -317,7 +329,7 @@ export default function EducationStory({
         <StoryInterlude
           variant="pause"
           eyebrow="まとめ"
-          title="児童・生徒の数は、大きな変化はない"
+          title="児童・生徒の数に、大きな変化はない"
         >
           <p>では、学級の数と支援の形は？</p>
         </StoryInterlude>
@@ -347,10 +359,10 @@ export default function EducationStory({
             events={classEvents}
             kicker={`${place.municipalityLabel} · 各年5月1日現在`}
             heading="市立小学校の学級数の推移"
-            note="※通常学級と特別支援学級は別系列です。合算しません。"
+            note="※通常学級と特別支援学級は別系列で、合算していません。"
             indexMode={false}
           />
-          {seriesNote(data.series.elemSpecialSupportClasses, "学級")}
+          {seriesNote(data.series.elemSpecialSupportClasses, "学級", { prefix: "特別支援学級：" })}
         </StoryAct>
 
         <StoryAct
@@ -377,16 +389,17 @@ export default function EducationStory({
             ]}
             kicker={`${place.municipalityLabel} · 各年5月1日現在`}
             heading="市立小中の教職員数の推移"
-            note="※小学校と中学校は別系列です、合算はしていません。教員以外の教職員を含んで��ます。"
+            note="※小学校と中学校は別系列で、合算していません。"
             indexMode={false}
           />
-          {seriesNote(data.series.elemStaff, "人")}
-          {seriesNote(data.series.junStaff, "人")}
+          {seriesNote(data.series.elemStaff, "人", { prefix: "小学校：" })}
+          {seriesNote(data.series.junStaff, "人", { prefix: "中学校：" })}
         </StoryAct>
 
         <DataGapInterlude
           placeLabel={place.municipalityLabel}
           subject="不登校の年次推移"
+          title={`${place.municipalityLabel}だけの不登校の年次推移を確認できるデータはありません。`}
           reason={
             refusalGap?.reason ??
             "文部科学省の調査は都道府県・指定都市単位で公表されています。東京都全体の値は、立川市の実績としては扱っていません。"
@@ -423,10 +436,10 @@ export default function EducationStory({
             events={consultationEvents}
             kicker={`${place.municipalityLabel} · 年度内の累計件数`}
             heading="教育相談件数の推移"
-            note="※年間累計です。5月1日時点の児童生徒数とは期間種別が異なります。2014年度以降の系列を使用しています。"
+            note="※年度ごとの累計件数です。5月1日時点の児童・生徒数とは、数える期間の種類が異なります。2014年度以降のデータを使っています。"
             indexMode={false}
           />
-          {seriesNote(data.series.educationConsultationCases, "件")}
+          {seriesNote(data.series.educationConsultationCases, "件", { yearUnit: "年度" })}
         </StoryAct>
 
         {data.supportConnection ? (
@@ -444,10 +457,10 @@ export default function EducationStory({
                 },
                 delivery: {
                   label: "届いているかは、別の問い",
-                  body: "相談や支援の窓口があることは、支援を必要とする子どもすべてに届いていることを意味しません。入口の分かりにくさや家庭の事情で、つながれないことがあります。",
+                  body: "相談や支援の窓口があることは、支援を必要とする子どもすべてに届いていることを意味しません。教育相談の受付件数からは、相談につながっていない子どもがどれだけいるかは分かりません。",
                 },
               }}
-              readingNote="教育相談の「件数」は延べの相談数であり、支援が届いた子どもの人数を示すものではありません。同じ子どもが複数回相談することも、相談に至らない子どもがいることもあります。"
+              readingNote="教育相談の「件数」は延べの相談数で、支援が届いた子どもの人数を示すものではありません。同じ人・家庭が複数回相談することも、相談に至らない子どもがいることもあります。"
             />
         ) : null}
 
@@ -491,7 +504,7 @@ export default function EducationStory({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    地方教育費調査を見る ↗
+                    東京都・地方教育費調査を見る ↗
                   </a>
                 </>
               ) : null}

@@ -26,6 +26,7 @@ const formatValue = (value: number, unit: string) => {
   if (unit === "単位" || unit === "establishments") {
     return `${value.toLocaleString("ja-JP")}単位`;
   }
+  if (unit === "件" || unit === "学級") return `${value.toLocaleString("ja-JP")}${unit}`;
   if (unit === "円" || unit.includes("円")) {
     if (value >= 100_000_000) {
       return `${(value / 100_000_000).toLocaleString("ja-JP", { maximumFractionDigits: 1 })}億円`;

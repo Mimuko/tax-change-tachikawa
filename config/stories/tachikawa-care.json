@@ -7,5 +7,6 @@
     { "metricId": "ltc_first_insured_persons", "seriesKey": "insured", "shortLabel": "加入者", "color": "var(--series-1)" },
     { "metricId": "care_certified_persons", "seriesKey": "certified", "shortLabel": "認定者", "color": "var(--series-2)" },
     { "metricId": "ltc_benefit_total_yen", "seriesKey": "benefits", "shortLabel": "給付総額", "color": "var(--series-3)" }
-  ]
+  ],
+  "sourceNote": "立川市オープンデータ「統計年報・社会福祉」を Shift_JIS の CSV として読み取り、最新5年度を抽出しています。欠損記号「-」は0ではなく欠損として扱います。"
 }

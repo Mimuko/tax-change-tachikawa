@@ -50,5 +50,6 @@
       "metrics": ["elem_per_student_education_cost", "jun_per_student_education_cost"],
       "periodKind": "fiscal_year"
     }
-  ]
+  ],
+  "sourceNote": "立川市オープンデータ「統計年報・教育」を Shift_JIS の CSV として読み取り、2013年から2023年まで（教育相談は2014年度から2023年度まで）の値を使っています。欠損記号「-」は0ではなく欠損として扱います。"
 }
