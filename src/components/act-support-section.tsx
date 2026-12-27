@@ -24,6 +24,7 @@ type ActSupportSectionProps = {
     localActTitle?: string;
     referenceActEyebrow?: string;
     referenceActTitle?: string;
+    referenceWageNote?: string;
   };
 };
 
@@ -31,10 +32,12 @@ function wageNote({
   place,
   metric,
   mode,
+  referenceWageNote,
 }: {
   place: PlaceInfo;
   metric: ReferenceMetric | { label: string };
   mode: "local" | "reference";
+  referenceWageNote?: string;
 }) {
   const sourceHref = place.links?.wageStructureSurvey ?? "https://www.mhlw.go.jp/toukei/list/chinginkouzou_a.html";
   if (mode === "local") {
@@ -67,8 +70,12 @@ function wageNote({
         <strong>{metric.label}</strong>
       </p>
       <p>
-        {place.prefectureLabel}内の介護職員（医療・福祉施設等）の、残業代などを除いた所定内給与額です。一般労働者・企業規模10人以上・男女計のデータを使用しています。
-        {place.municipalityLabel}単位で継続比較できる公開データが確認できないため、{place.prefectureLabel}の値を参考として掲載しています。
+        {referenceWageNote ?? (
+          <>
+            {place.prefectureLabel}内の介護職員（医療・福祉施設等）の、残業代などを除いた所定内給与額です。一般労働者・企業規模10人以上・男女計のデータを使用しています。
+            {place.municipalityLabel}単位で継続比較できる公開データが確認できないため、{place.prefectureLabel}の値を参考として掲載しています。
+          </>
+        )}
       </p>
       <p>
         出典：
@@ -90,11 +97,13 @@ function MetricCharts({
   place,
   seriesColors,
   mode,
+  referenceWageNote,
 }: {
   metrics: Array<{ id: string; label: string; unit: string; points: DataPoint[]; metric?: ReferenceMetric }>;
   place: PlaceInfo;
   seriesColors: string[];
   mode: "local" | "reference";
+  referenceWageNote?: string;
 }) {
   const kicker = mode === "local" ? place.municipalityLabel : `${place.prefectureLabel}参考`;
   const chartNote =
@@ -122,9 +131,9 @@ function MetricCharts({
             />
           ) : null}
           {item.metric && isWageMetric(item.metric)
-            ? wageNote({ place, metric: item.metric, mode })
+            ? wageNote({ place, metric: item.metric, mode, referenceWageNote })
             : item.unit === "円" && mode === "local"
-              ? wageNote({ place, metric: { label: item.label }, mode })
+              ? wageNote({ place, metric: { label: item.label }, mode, referenceWageNote })
               : (
                 <p className="act-note">
                   <strong>{item.label}</strong>
@@ -189,7 +198,13 @@ export default function ActSupportSection({
         }
         title={copy.localActTitle ?? "支える人と待遇も、変わりました"}
       >
-        <MetricCharts metrics={localMetrics} place={place} seriesColors={seriesColors} mode="local" />
+        <MetricCharts
+          metrics={localMetrics}
+          place={place}
+          seriesColors={seriesColors}
+          mode="local"
+          referenceWageNote={copy.referenceWageNote}
+        />
       </StoryAct>
     );
   }
@@ -229,6 +244,7 @@ export default function ActSupportSection({
           place={place}
           seriesColors={seriesColors}
           mode="reference"
+          referenceWageNote={copy.referenceWageNote}
         />
       </StoryAct>
     </>

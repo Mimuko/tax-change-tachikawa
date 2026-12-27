@@ -40,6 +40,12 @@ export type StoryCopy = {
   gapFollowUp?: string;
   referenceActTitle?: string;
   recapLead?: string;
+  /** 都道府県参考の給与説明。未指定なら共通の文を使う。 */
+  referenceWageNote?: string;
+  /** 振り返りの都道府県参考給与を、地域名の繰り返しを抑えた形で出す。 */
+  recapReferenceSalaryCompact?: boolean;
+  supportMeanings?: Record<string, string>;
+  supportSharedNote?: string;
 };
 
 type StoryDefinition = {

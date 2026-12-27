@@ -50,6 +50,7 @@ function buildSupportRecapItems(input: {
   prefectureReference: ReferenceMetric[];
   prefectureLabel: string;
   localSupportAvailable: boolean;
+  compactReferenceSalary?: boolean;
 }): string[] {
   if (input.localSupportAvailable) {
     const items: string[] = [];
@@ -64,9 +65,18 @@ function buildSupportRecapItems(input: {
 
   const reference = comparableReferenceMetrics(input.prefectureReference);
   if (reference.length) {
-    return reference.map((metric) =>
-      formatMetricRecap(metric, `（${input.prefectureLabel}参考）`),
-    );
+    return reference.map((metric) => {
+      if (!input.compactReferenceSalary) {
+        return formatMetricRecap(metric, `（${input.prefectureLabel}参考）`);
+      }
+      const points = metric.points.filter((point) => point.value !== null) as { year: number; value: number }[];
+      if (points.length < 2) return metric.label.replace(`（${input.prefectureLabel}）`, "");
+      const delta = changePct(points);
+      const first = points[0];
+      const last = points.at(-1)!;
+      const label = metric.label.replace(`（${input.prefectureLabel}）`, "");
+      return `${label} ${first.value.toLocaleString("ja-JP")}円 → ${last.value.toLocaleString("ja-JP")}円（${first.year}→${last.year} ${delta >= 0 ? "↑" : "↓"}${Math.abs(delta).toFixed(1)}%・${input.prefectureLabel}参考）`;
+    });
   }
   return [`${input.prefectureLabel}参考の支える人・待遇指標は、今回は掲載していません。`];
 }
@@ -269,6 +279,7 @@ export default function CareStory({ data, context }: { data: DashboardData; cont
               prefectureReference,
               prefectureLabel: place.prefectureLabel,
               localSupportAvailable: availability.localSupportAvailable,
+              compactReferenceSalary: storyCopy?.recapReferenceSalaryCompact,
             }),
           } satisfies RecapGroup,
         ]
@@ -395,6 +406,7 @@ export default function CareStory({ data, context }: { data: DashboardData; cont
           copy={{
             gapFollowUp: storyCopy?.gapFollowUp,
             referenceActTitle: storyCopy?.referenceActTitle,
+            referenceWageNote: storyCopy?.referenceWageNote,
           }}
         />
 
@@ -418,6 +430,8 @@ export default function CareStory({ data, context }: { data: DashboardData; cont
                 },
               }}
               readingNote="複数回答のため、数値を足し合わせて「未接続率」とすることはできません。また、サービスを利用していないこと自体が、支援につながっていないことを意味するものでもありません。"
+              meaningOverrides={storyCopy?.supportMeanings}
+              sharedNoteOverride={storyCopy?.supportSharedNote}
             />
         ) : null}
 

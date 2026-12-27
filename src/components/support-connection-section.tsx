@@ -19,6 +19,8 @@ type SupportConnectionSectionProps = {
   lead: string;
   framing: SupportConnectionFraming;
   readingNote?: string;
+  meaningOverrides?: Record<string, string>;
+  sharedNoteOverride?: string;
   children?: ReactNode;
 };
 
@@ -66,7 +68,10 @@ function buildSharedIndicatorContext(indicators: SupportConnectionIndicator[]) {
 function indicatorMeaning(
   indicator: SupportConnectionIndicator,
   sharedKeys: Set<string>,
+  meaningOverrides?: Record<string, string>,
 ): string | null {
+  const override = meaningOverrides?.[indicator.metricId];
+  if (override) return override;
   if (sharedKeys.has(indicatorContextKey(indicator))) {
     return indicator.caveat ?? null;
   }
@@ -119,6 +124,8 @@ export default function SupportConnectionSection({
   lead,
   framing,
   readingNote,
+  meaningOverrides,
+  sharedNoteOverride,
   children,
 }: SupportConnectionSectionProps) {
   if (!data.indicators.length && !data.gaps.length) return null;
@@ -132,9 +139,9 @@ export default function SupportConnectionSection({
     ).values(),
   );
   const sharedContext = buildSharedIndicatorContext(data.indicators);
-  const readingNotes = [...sharedContext.notes, readingNote].filter(
-    (note): note is string => Boolean(note),
-  );
+  const readingNotes = sharedNoteOverride
+    ? [sharedNoteOverride]
+    : [...sharedContext.notes, readingNote].filter((note): note is string => Boolean(note));
 
   return (
     <section id={id} className="support-connection sc-story">
@@ -159,7 +166,7 @@ export default function SupportConnectionSection({
           <ol className="sc-story-steps" role="list">
             {data.indicators.map((indicator, index) => {
               const value = formatValue(indicator);
-              const meaning = indicatorMeaning(indicator, sharedContext.sharedKeys);
+              const meaning = indicatorMeaning(indicator, sharedContext.sharedKeys, meaningOverrides);
               return (
                 <li key={indicator.metricId} className="sc-story-step">
                   <span className="sc-story-index" aria-hidden="true">
